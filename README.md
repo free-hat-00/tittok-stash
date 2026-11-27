@@ -3,8 +3,6 @@ Stash plugin that mimics a traditional social media platforms short-form video s
 
 ## TitTok public beta checklist
 
-We already have a standalone TitTok in Goo Lagoon. Use it as the starting point and make it installable on a clean Stash server. The first beta should prove that someone can install it, browse reels, and uninstall it without needing any Goo-specific setup.
-
 ### 1. Make TitTok its own project
 
 - [ ] Put TitTok in its own Git repository with its own plugin ID, version, and release history.
