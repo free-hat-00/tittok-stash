@@ -17,7 +17,7 @@
   let index = -1, page = 1, count = Infinity, loading = false;
 
   function likeKey() {
-    return 'goo-tittok-like:' + scenes[index].id;
+    return 'tittok-like:' + scenes[index].id;
   }
 
   function updateLike() {
@@ -59,10 +59,10 @@
     video.poster = '/scene/' + scene.id + '/screenshot';
     video.onloadedmetadata = () => {
       if (time > 0) video.currentTime = Math.min(time, video.duration || time);
-      send('goo-tittok-position');
+      send('tittok-position');
     };
     video.src = '/scene/' + scene.id + '/stream';
-    host?.postMessage({ type: 'goo-tittok-position', scene: scene.id, time }, location.origin);
+    host?.postMessage({ type: 'tittok-position', scene: scene.id, time }, location.origin);
     if (autoplay) video.play().catch(() => {});
     sceneLink.href = '/scenes/' + scene.id;
     sceneLink.textContent = scene.title || 'Scene ' + scene.id;
@@ -130,10 +130,10 @@
 
   previous.onclick = () => { if (index > 0) show(index - 1); updateControls(); };
   next.onclick = advance;
-  video.onseeked = video.ontimeupdate = () => send('goo-tittok-position');
+  video.onseeked = video.ontimeupdate = () => send('tittok-position');
   video.onerror = () => { status.textContent = 'This scene could not play. Select Next to continue.'; };
   reattach.hidden = !detached || !host;
-  reattach.onclick = () => send('goo-tittok-reattach');
+  reattach.onclick = () => send('tittok-reattach');
   let lastWheel = -Infinity;
   video.addEventListener('wheel', (event) => {
     if (event.ctrlKey || Math.abs(event.deltaY) < 12) return;

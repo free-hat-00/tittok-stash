@@ -5,15 +5,15 @@ Stash plugin that mimics a traditional social media platforms short-form video s
 
 ## TitTok public beta checklist
 
-The current Goo Lagoon plugin source is in [`tittok/`](tittok/). This is the starting point for the beta. The dock launcher currently depends on a Goo After Dark navigation button, and stock Stash compatibility still needs testing.
+The plugin source is in [`tittok/`](tittok/). The TitTok link in the Stash header opens the full-page reel feed. Compatibility still needs testing on a clean Stash install.
 
 ### 1. Make TitTok its own project
 
 - [ ] Put TitTok in its own Git repository with its own plugin ID, version, and release history.
 - [ ] Audit the code and artwork for anything carried over from StashGifs or another project. Verify reuse rights, preserve required attribution, and replace anything we can’t redistribute. Confirm that `peach.png` can ship with the plugin.
-- [ ] Give TitTok a launcher in the standard Stash interface. Keep the Goo After Dark button as an optional integration.
-- [ ] Remove Goo-specific hostnames, paths, credentials, and assumptions. Use the tester’s Stash session for library and media requests.
-- [ ] Check how the dock and detached window behave on stock Stash. The Goo setup relied on a proxy for same-origin iframes, so test the dock on an unmodified install and provide a full-page launcher if embedding is blocked.
+- [ ] Verify the TitTok header link on supported Stash versions and narrow screens.
+- [ ] Verify that library and media requests use the tester’s existing Stash session.
+- [ ] Test the optional dock and detached window on unmodified Stash. Custom launch controls can opt into the dock with the `data-tittok-dock` attribute on deployments that allow same-origin frames.
 
 ### 2. Define what ships in the beta
 
@@ -24,7 +24,7 @@ The current Goo Lagoon plugin source is in [`tittok/`](tittok/). This is the sta
 
 ### 3. Test and package it
 
-- [ ] Pick the Stash versions and browsers we’ll support based on actual tests. Start with a clean server that has neither Goo nor StashGifs installed.
+- [ ] Pick the Stash versions and browsers we’ll support based on actual tests. Start with a clean Stash server with no other plugins installed.
 - [ ] Verify installation, upgrade, disable, and uninstall. Run a separate coexistence test with StashGifs installed.
 - [ ] Test signed-in playback, session expiry, popup blocking, and access through a reverse proxy or URL subpath. Confirm the plugin never exposes media without the server’s normal authorization.
 - [ ] Build a versioned beta ZIP with a README, install and rollback steps, supported versions, and known limitations.

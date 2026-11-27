@@ -1,5 +1,5 @@
 name: TitTok Player
-description: Goo Lagoon's independent portrait player and popout
+description: A portrait reel feed and popout player for Stash
 version: 1.0.0
 ui:
   javascript:

@@ -20,7 +20,7 @@
 
   function show() {
     if (!panel) {
-      panel = Object.assign(document.createElement('section'), { id: 'goo-tittok-player' });
+      panel = Object.assign(document.createElement('section'), { id: 'tittok-player' });
       panel.setAttribute('aria-label', 'TitTok player');
       panel.style.cssText = 'position:fixed;right:12px;bottom:12px;width:min(400px,calc(100vw - 24px));height:min(730px,calc(100dvh - 24px));min-width:min(260px,90vw);min-height:240px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);z-index:1050;resize:both;overflow:hidden;background:#21131a;color:#fff0f6;border:1px solid #aa5e6f;border-radius:12px;box-shadow:0 16px 42px #000a';
       panel.innerHTML = '<header style="height:38px;display:flex;align-items:center;padding:0 10px;gap:8px;cursor:move;touch-action:none"><strong style="margin-right:auto;display:flex;align-items:center;gap:7px;color:#ffb9d8"><img src="' + assets + 'tittok-glyph.svg" alt="" width="24" height="24">TitTok</strong><button type="button" data-detach>↗ Detach</button><button type="button" data-close aria-label="Close TitTok">×</button></header>';
@@ -30,7 +30,7 @@
       }
       header.querySelector('[data-close]').onclick = hide;
       header.querySelector('[data-detach]').onclick = () => {
-        popup = window.open(playerURL('detached'), 'GooTitTok', 'popup=yes,width=420,height=740,resizable=yes');
+        popup = window.open(playerURL('detached'), 'TitTokPlayer', 'popup=yes,width=420,height=740,resizable=yes');
         if (popup && !popup.closed) {
           hide();
           popup.focus();
@@ -63,7 +63,7 @@
   }
 
   document.addEventListener('click', (event) => {
-    const link = event.target.closest?.('[data-goo-tittok]');
+    const link = event.target.closest?.('[data-tittok-dock]');
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (popup && !popup.closed) popup.focus();
@@ -75,14 +75,28 @@
     if (event.origin !== location.origin || !event.source ||
         (event.source !== frame?.contentWindow && event.source !== popup)) return;
     const { type, scene, time } = event.data || {};
-    if ((type === 'goo-tittok-position' || type === 'goo-tittok-reattach') &&
+    if ((type === 'tittok-position' || type === 'tittok-reattach') &&
         typeof scene === 'string' && /^\d+$/.test(scene) && Number.isFinite(time) && time >= 0) {
       position = { scene, time };
     }
-    if (type === 'goo-tittok-reattach' && event.source === popup) {
+    if (type === 'tittok-reattach' && event.source === popup) {
       popup.close();
       popup = null;
       show();
     }
   });
+
+  function addStashLink() {
+    const navbar = document.querySelector('#root .navbar');
+    if (!navbar || navbar.querySelector('[data-tittok-link]')) return;
+    const link = document.createElement('a');
+    link.dataset.tittokLink = '';
+    link.className = 'btn btn-secondary';
+    link.href = app;
+    link.textContent = 'TitTok';
+    (navbar.querySelector('.navbar-buttons') || navbar).append(link);
+  }
+
+  new MutationObserver(addStashLink).observe(document.documentElement, { childList: true, subtree: true });
+  addStashLink();
 })();
