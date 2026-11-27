@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TitTok | Goo Lagoon</title>
+  <link rel="stylesheet" href="player.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header><strong>TitTok</strong><button id="reattach" hidden>↙ Reattach</button></header>
+  <div class="reel">
+    <video controls playsinline preload="metadata"></video>
+    <div id="performers" aria-label="Performers" hidden></div>
+  </div>
+  <footer>
+    <a id="scene" target="_blank" rel="noopener" hidden></a>
+    <div id="status" role="status"></div>
+    <nav aria-label="Feed controls">
+      <button id="previous" disabled>↑ Previous</button>
+      <button id="like" type="button" aria-label="Like reel" aria-pressed="false" disabled><img src="peach.png" alt="" width="24" height="24"></button>
+      <button id="next" disabled>↓ Next</button>
+    </nav>
+  </footer>
+</body>
+</html>

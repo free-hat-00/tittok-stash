@@ -3,6 +3,8 @@ Stash plugin that mimics a traditional social media platforms short-form video s
 
 ## TitTok public beta checklist
 
+The current Goo Lagoon plugin source is in [`tittok/`](tittok/). This is the starting point for the beta. The dock launcher currently depends on a Goo After Dark navigation button, and stock Stash compatibility still needs testing.
+
 ### 1. Make TitTok its own project
 
 - [ ] Put TitTok in its own Git repository with its own plugin ID, version, and release history.

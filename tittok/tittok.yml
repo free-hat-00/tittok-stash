@@ -1,0 +1,8 @@
+name: TitTok Player
+description: Goo Lagoon's independent portrait player and popout
+version: 1.0.0
+ui:
+  javascript:
+    - launcher.js
+  assets:
+    /app: ./app
