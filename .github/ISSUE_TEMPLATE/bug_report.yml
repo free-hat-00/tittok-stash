@@ -1,0 +1,40 @@
+name: TitTok beta bug
+description: Report a problem with installation, the reel feed, or the optional dock.
+title: "[Beta bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Remove credentials, private URLs, API keys, and identifying library details before sharing logs or screenshots.
+  - type: input
+    id: versions
+    attributes:
+      label: TitTok and Stash versions
+      description: Include the TitTok ZIP version or commit and the exact Stash version.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+    validations:
+      required: true
+  - type: input
+    id: installation
+    attributes:
+      label: Installation type
+      description: For example, native Stash, Docker, or reverse proxy with a URL subpath.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include whether you were using the full-page player, dock, or detached window.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
