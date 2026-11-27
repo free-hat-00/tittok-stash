@@ -1,5 +1,6 @@
 (() => {
-  const app = '/plugin/tittok/assets/app/index.html';
+  const assets = '/plugin/tittok/assets/app/';
+  const app = assets + 'index.html';
   let panel, frame, popup, position;
 
   function playerURL(mode) {
@@ -21,9 +22,12 @@
     if (!panel) {
       panel = Object.assign(document.createElement('section'), { id: 'goo-tittok-player' });
       panel.setAttribute('aria-label', 'TitTok player');
-      panel.style.cssText = 'position:fixed;right:12px;bottom:12px;width:min(400px,calc(100vw - 24px));height:min(730px,calc(100dvh - 24px));min-width:min(260px,90vw);min-height:240px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);z-index:1050;resize:both;overflow:hidden;background:#071d22;color:#effffa;border:1px solid #39736f;border-radius:12px;box-shadow:0 16px 42px #000a';
-      panel.innerHTML = '<header style="height:38px;display:flex;align-items:center;padding:0 10px;gap:8px;cursor:move;touch-action:none"><strong style="margin-right:auto">TitTok</strong><button type="button" data-detach>↗ Detach</button><button type="button" data-close aria-label="Close TitTok">×</button></header>';
+      panel.style.cssText = 'position:fixed;right:12px;bottom:12px;width:min(400px,calc(100vw - 24px));height:min(730px,calc(100dvh - 24px));min-width:min(260px,90vw);min-height:240px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);z-index:1050;resize:both;overflow:hidden;background:#21131a;color:#fff0f6;border:1px solid #aa5e6f;border-radius:12px;box-shadow:0 16px 42px #000a';
+      panel.innerHTML = '<header style="height:38px;display:flex;align-items:center;padding:0 10px;gap:8px;cursor:move;touch-action:none"><strong style="margin-right:auto;display:flex;align-items:center;gap:7px;color:#ffb9d8"><img src="' + assets + 'tittok-glyph.svg" alt="" width="24" height="24">TitTok</strong><button type="button" data-detach>↗ Detach</button><button type="button" data-close aria-label="Close TitTok">×</button></header>';
       const header = panel.firstElementChild;
+      for (const button of header.querySelectorAll('button')) {
+        button.style.cssText = 'font:inherit;color:inherit;background:#38202a;border:1px solid #aa5e6f;border-radius:8px;padding:2px 8px;cursor:pointer';
+      }
       header.querySelector('[data-close]').onclick = hide;
       header.querySelector('[data-detach]').onclick = () => {
         popup = window.open(playerURL('detached'), 'GooTitTok', 'popup=yes,width=420,height=740,resizable=yes');
